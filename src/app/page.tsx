@@ -19,6 +19,7 @@ interface NavItemProps {
   label: string;
   active?: boolean;
   sidebarOpen: boolean;
+  onClick?: () => void;
 }
 
 interface ChannelItemProps {
@@ -164,8 +165,8 @@ export default function YouTubeHome() {
   return (
     <div className="min-h-screen bg-[#0f0f0f] text-white font-sans">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 h-14 bg-[#0f0f0f] border-b border-[#272727] flex items-center justify-between px-4 z-50">
-        <div className="flex items-center gap-4">
+      <header className="fixed top-0 left-0 right-0 h-14 bg-[#0f0f0f] border-b border-[#272727] flex items-center justify-between px-2 sm:px-4 z-50">
+        <div className="flex items-center gap-2 sm:gap-4">
           <button 
             onClick={() => setSidebarOpen(!sidebarOpen)}
             className="p-2 hover:bg-[#272727] rounded-full transition-colors"
@@ -174,13 +175,14 @@ export default function YouTubeHome() {
             <Menu size={20} />
           </button>
           <div className="flex items-center gap-1">
-            <Play size={28} className="text-red-600 fill-red-600" />
-            <span className="text-xl font-bold tracking-tight">YouTube</span>
+            <Play size={24} className="text-red-600 fill-red-600" />
+            <span className="text-lg sm:text-xl font-bold tracking-tight">YouTube</span>
           </div>
         </div>
 
-        <div className="flex-1 max-w-2xl mx-8">
-          <div className="flex items-center">
+        {/* Desktop Search */}
+        <div className="hidden md:flex flex-1 max-w-2xl mx-8">
+          <div className="flex items-center w-full">
             <div className="flex-1 flex items-center bg-[#121212] border border-[#303030] rounded-l-full overflow-hidden focus-within:border-blue-500">
               <input
                 type="text"
@@ -197,9 +199,16 @@ export default function YouTubeHome() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
+          {/* Mobile Search Icon */}
           <button 
-            className="p-2 hover:bg-[#272727] rounded-full transition-colors"
+            className="md:hidden p-2 hover:bg-[#272727] rounded-full transition-colors"
+            aria-label="Search"
+          >
+            <Search size={20} />
+          </button>
+          <button 
+            className="hidden sm:block p-2 hover:bg-[#272727] rounded-full transition-colors"
             aria-label="Create video"
           >
             <Video size={20} />
@@ -212,7 +221,7 @@ export default function YouTubeHome() {
             <span className="absolute top-1 right-1 w-2 h-2 bg-red-600 rounded-full"></span>
           </button>
           <button 
-            className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center ml-2 hover:bg-purple-700 transition-colors"
+            className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center sm:ml-2 hover:bg-purple-700 transition-colors"
             aria-label="Account"
           >
             <User size={18} />
@@ -221,27 +230,63 @@ export default function YouTubeHome() {
       </header>
 
       <div className="flex pt-14">
-        {/* Sidebar */}
+        {/* Sidebar - Hidden on mobile by default */}
         <aside className={`fixed left-0 top-14 h-[calc(100vh-3.5rem)] bg-[#0f0f0f] border-r border-[#272727] overflow-y-auto transition-all duration-300 z-40 ${
-          sidebarOpen ? 'w-60' : 'w-20'
+          sidebarOpen ? 'w-60' : 'w-0 md:w-20'
         }`}>
-          <nav className="py-3">
-            <NavItem icon={<Home size={20} />} label="Home" active sidebarOpen={sidebarOpen} />
-            <NavItem icon={<TrendingUp size={20} />} label="Trending" sidebarOpen={sidebarOpen} />
-            <NavItem icon={<SubscriptIcon size={20} />} label="Subscriptions" sidebarOpen={sidebarOpen} />
+          <nav className={`py-3 ${!sidebarOpen && 'md:block hidden'}`}>
+            <NavItem 
+              icon={<Home size={20} />} 
+              label="Home" 
+              active 
+              sidebarOpen={sidebarOpen}
+              onClick={() => window.innerWidth < 768 && setSidebarOpen(false)}
+            />
+            <NavItem 
+              icon={<TrendingUp size={20} />} 
+              label="Trending" 
+              sidebarOpen={sidebarOpen}
+              onClick={() => window.innerWidth < 768 && setSidebarOpen(false)}
+            />
+            <NavItem 
+              icon={<SubscriptIcon size={20} />} 
+              label="SubscriptIcons" 
+              sidebarOpen={sidebarOpen}
+              onClick={() => window.innerWidth < 768 && setSidebarOpen(false)}
+            />
             
             <div className="border-t border-[#272727] my-3"></div>
             
-            <NavItem icon={<Library size={20} />} label="Library" sidebarOpen={sidebarOpen} />
-            <NavItem icon={<History size={20} />} label="History" sidebarOpen={sidebarOpen} />
-            <NavItem icon={<Clock size={20} />} label="Watch Later" sidebarOpen={sidebarOpen} />
-            <NavItem icon={<ThumbsUp size={20} />} label="Liked Videos" sidebarOpen={sidebarOpen} />
+            <NavItem 
+              icon={<Library size={20} />} 
+              label="Library" 
+              sidebarOpen={sidebarOpen}
+              onClick={() => window.innerWidth < 768 && setSidebarOpen(false)}
+            />
+            <NavItem 
+              icon={<History size={20} />} 
+              label="History" 
+              sidebarOpen={sidebarOpen}
+              onClick={() => window.innerWidth < 768 && setSidebarOpen(false)}
+            />
+            <NavItem 
+              icon={<Clock size={20} />} 
+              label="Watch Later" 
+              sidebarOpen={sidebarOpen}
+              onClick={() => window.innerWidth < 768 && setSidebarOpen(false)}
+            />
+            <NavItem 
+              icon={<ThumbsUp size={20} />} 
+              label="Liked Videos" 
+              sidebarOpen={sidebarOpen}
+              onClick={() => window.innerWidth < 768 && setSidebarOpen(false)}
+            />
             
             {sidebarOpen && (
               <>
                 <div className="border-t border-[#272727] my-3"></div>
                 <div className="px-6 mb-2">
-                  <h3 className="text-sm font-semibold mb-3">Subscriptions</h3>
+                  <h3 className="text-sm font-semibold mb-3">SubscriptIcons</h3>
                   <ChannelItem name="CodeMaster Pro" />
                   <ChannelItem name="Music Theory" />
                   <ChannelItem name="Tech Explained" />
@@ -256,16 +301,24 @@ export default function YouTubeHome() {
           </nav>
         </aside>
 
+        {/* Overlay for mobile when sidebar is open */}
+        {sidebarOpen && (
+          <div 
+            className="md:hidden fixed inset-0 bg-black/50 z-30 top-14"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+
         {/* Main Content */}
-        <main className={`flex-1 transition-all duration-300 ${sidebarOpen ? 'ml-60' : 'ml-20'}`}>
+        <main className={`flex-1 transition-all duration-300 ${sidebarOpen ? 'md:ml-60 ml-0' : 'md:ml-20 ml-0'}`}>
           {/* Categories */}
           <div className="sticky top-14 bg-[#0f0f0f] border-b border-[#272727] z-30">
-            <div className="flex gap-3 px-6 py-3 overflow-x-auto hide-scrollbar">
+            <div className="flex gap-2 sm:gap-3 px-3 sm:px-6 py-3 overflow-x-auto hide-scrollbar">
               {categories.map((category) => (
                 <button
                   key={category}
                   onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
+                  className={`px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
                     activeCategory === category
                       ? 'bg-white text-black'
                       : 'bg-[#272727] hover:bg-[#3f3f3f]'
@@ -278,8 +331,8 @@ export default function YouTubeHome() {
           </div>
 
           {/* Video Grid */}
-          <div className="p-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="p-3 sm:p-4 md:p-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
               {videos.map((video) => (
                 <VideoCard key={video.id} video={video} />
               ))}
@@ -301,9 +354,10 @@ export default function YouTubeHome() {
   );
 }
 
-function NavItem({ icon, label, active = false, sidebarOpen }: NavItemProps) {
+function NavItem({ icon, label, active = false, sidebarOpen, onClick }: NavItemProps) {
   return (
     <button
+      onClick={onClick}
       className={`w-full flex items-center gap-6 px-6 py-2.5 hover:bg-[#272727] transition-colors ${
         active ? 'bg-[#272727]' : ''
       } ${!sidebarOpen ? 'justify-center' : ''}`}
@@ -332,13 +386,13 @@ function VideoCard({ video }: VideoCardProps) {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="relative mb-3 rounded-xl overflow-hidden bg-[#272727]">
+      <div className="relative mb-2 sm:mb-3 rounded-xl overflow-hidden bg-[#272727]">
         <img
           src={video.thumbnail}
           alt={video.title}
           className="w-full aspect-video object-cover transition-transform duration-300 group-hover:scale-105"
         />
-        <div className="absolute bottom-2 right-2 bg-black/90 px-1.5 py-0.5 rounded text-xs font-semibold">
+        <div className="absolute bottom-1 sm:bottom-2 right-1 sm:right-2 bg-black/90 px-1 sm:px-1.5 py-0.5 rounded text-[10px] sm:text-xs font-semibold">
           {video.duration}
         </div>
         {isHovered && (
@@ -349,21 +403,21 @@ function VideoCard({ video }: VideoCardProps) {
           </div>
         )}
       </div>
-      <div className="flex gap-3">
-        <div className="w-9 h-9 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex-shrink-0"></div>
+      <div className="flex gap-2 sm:gap-3">
+        <div className="w-8 h-8 sm:w-9 sm:h-9 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex-shrink-0"></div>
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-sm line-clamp-2 mb-1 group-hover:text-gray-200 transition-colors">
+          <h3 className="font-semibold text-xs sm:text-sm line-clamp-2 mb-1 group-hover:text-gray-200 transition-colors">
             {video.title}
           </h3>
-          <div className="flex items-center gap-1 text-xs text-gray-400">
-            <p className="hover:text-gray-200 transition-colors">{video.channel}</p>
+          <div className="flex items-center gap-1 text-[10px] sm:text-xs text-gray-400">
+            <p className="hover:text-gray-200 transition-colors truncate">{video.channel}</p>
             {video.verified && (
-              <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+              <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
               </svg>
             )}
           </div>
-          <p className="text-xs text-gray-400">
+          <p className="text-[10px] sm:text-xs text-gray-400">
             {video.views} views • {video.timestamp}
           </p>
         </div>
